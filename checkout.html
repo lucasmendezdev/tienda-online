@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Checkout | Tienda</title>
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/checkout.css">
+
+</head>
+
+<body>
+
+
+<!-- ===============================
+ HEADER
+=============================== -->
+
+<header class="header">
+
+  <div class="header__logo">
+    <a href="index.html">TIENDA</a>
+  </div>
+
+  <nav class="header__nav">
+    <a href="index.html">Inicio</a>
+    <a href="catalogo.html">Catálogo</a>
+    <a href="carrito.html">
+      Carrito <span id="contadorCarrito">0</span>
+    </a>
+  </nav>
+
+</header>
+
+
+<!-- ===============================
+ MAIN
+=============================== -->
+
+<main class="checkout-container">
+
+
+  <h1>Finalizar Compra</h1>
+
+
+  <!-- ===============================
+   FORMULARIO
+  =============================== -->
+
+  <form id="checkoutForm">
+
+
+    <h2>Datos Personales</h2>
+
+    <div class="grupo">
+      <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
+      <input type="email" id="email" name="email" placeholder="Email" required>
+    </div>
+
+    <div class="grupo">
+      <input type="tel" id="telefono" name="telefono" placeholder="Teléfono" required>
+    </div>
+
+
+    <h2>Datos de Envío</h2>
+
+    <div class="grupo">
+      <input type="text" id="direccion" name="direccion" placeholder="Dirección" required>
+      <input type="text" id="ciudad" name="ciudad" placeholder="Ciudad" required>
+      <input type="text" id="codigoPostal" name="codigoPostal" placeholder="Codigo Postal" required>
+    </div>
+
+
+    <button type="submit" class="btn-pagar">
+      Confirmar Pedido
+    </button>
+
+    <div id="progressContainer" class="progress-container">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+  </form>
+
+
+
+  <!-- ===============================
+   RESUMEN
+  =============================== -->
+
+  <div class="checkout-resumen">
+
+    <h2>Resumen del Pedido</h2>
+
+    <div id="resumenPedido"></div>
+
+    <div class="resumen-total">
+      <strong>Total:</strong> $
+      <span id="totalCompra">0</span>
+    </div>
+
+  </div>
+
+
+</main>
+
+
+<!-- ===============================
+ TOAST ÉXITO
+=============================== -->
+
+<div id="toastSuccess" class="toast-full">
+
+  <div class="toast-box">
+
+    <h3>Pedido Enviado ✅</h3>
+
+    <p>
+      Gracias por tu compra.<br>
+      Te vamos a contactar pronto.
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- ===============================
+ FOOTER
+=============================== -->
+
+<footer class="footer">
+  <p>© 2026 - Tienda de Ropa</p>
+</footer>
+
+
+
+<!-- ===============================
+ SCRIPTS
+=============================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+  emailjs.init("qhcQW-rYYTo3ZgjXs");
+</script>
+
+<script src="js/header.js"></script>
+<script src="js/checkout.js"></script>
+
+</body>
+</html>
