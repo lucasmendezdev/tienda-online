@@ -89,3 +89,11 @@
   background: #111;
   transform: translateY(-2px);
 }
+
+/* Toast warning */
+
+.toast-warning {
+  background: #ff9800;
+  color: #fff;
+  font-weight: 600;
+}

@@ -3,27 +3,19 @@
 <head>
 
   <meta charset="UTF-8">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Checkout | Tienda</title>
 
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/checkout.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 </head>
 
 <body>
 
-
-<!-- ===============================
- HEADER
-=============================== -->
-
-<header class="header">
-
+<!-- HEADER -->
+  <header class="header">
   <div class="header__logo">
     <a href="index.html">TIENDA</a>
   </div>
@@ -31,71 +23,77 @@
   <nav class="header__nav">
     <a href="index.html">Inicio</a>
     <a href="catalogo.html">Catálogo</a>
+    <a href="nosotros.html">Nosotros</a>
     <a href="carrito.html">
       Carrito <span id="contadorCarrito">0</span>
     </a>
   </nav>
+  </header>
 
-</header>
 
-
-<!-- ===============================
- MAIN
-=============================== -->
-
+<!-- MAIN -->
 <main class="checkout-container">
 
+  <h1>Detalles del pedido</h1>
 
-  <h1>Finalizar Compra</h1>
 
+  <!-- MENSAJE UX -->
+  <p class="checkout-info">
+    Vas a coordinar el pago directamente por WhatsApp con el vendedor.
+  </p>
 
-  <!-- ===============================
-   FORMULARIO
-  =============================== -->
 
   <form id="checkoutForm">
 
 
+    <!-- DATOS PERSONALES -->
     <h2>Datos Personales</h2>
 
     <div class="grupo">
-      <input type="text" id="nombre" name="nombre" placeholder="Nombre" required>
-      <input type="email" id="email" name="email" placeholder="Email" required>
+      <input type="text" name="nombre" placeholder="Nombre" required>
+      <input type="email" name="email" placeholder="Email" required>
     </div>
 
     <div class="grupo">
-      <input type="tel" id="telefono" name="telefono" placeholder="Teléfono" required>
+      <input type="tel" name="telefono" placeholder="Teléfono" required>
     </div>
 
 
-    <h2>Datos de Envío</h2>
-
-    <div class="grupo">
-      <input type="text" id="direccion" name="direccion" placeholder="Dirección" required>
-      <input type="text" id="ciudad" name="ciudad" placeholder="Ciudad" required>
-      <input type="text" id="codigoPostal" name="codigoPostal" placeholder="Codigo Postal" required>
-    </div>
-
-
-    <button type="submit" class="btn-pagar">
-      Confirmar Pedido
+    <!-- BOTON ENVIO -->
+    <button type="button" id="btnEnvio" class="btn-envio">
+       ¿Necesitás envío? 📦
     </button>
 
-    <div id="progressContainer" class="progress-container">
-      <div id="progressBar" class="progress-bar"></div>
+
+    <!-- DATOS ENVIO -->
+    <div id="envioBox" class="envio-box">
+
+      <h2>Datos de Envío</h2>
+
+      <div class="grupo">
+        <input type="text" name="direccion" placeholder="Dirección">
+        <input type="text" name="ciudad" placeholder="Ciudad">
+      </div>
+
+      <div class="grupo">
+        <input type="text" name="cp" placeholder="Código Postal">
+      </div>
+
     </div>
+
+
+    <!-- BOTON FINAL -->
+    <button type="submit" class="btn-pagar">
+      Confirmar pedido y coordinar pago
+    </button>
 
   </form>
 
 
-
-  <!-- ===============================
-   RESUMEN
-  =============================== -->
-
+  <!-- RESUMEN -->
   <div class="checkout-resumen">
 
-    <h2>Resumen del Pedido</h2>
+    <h2>Resumen</h2>
 
     <div id="resumenPedido"></div>
 
@@ -106,14 +104,10 @@
 
   </div>
 
-
 </main>
 
 
-<!-- ===============================
- TOAST ÉXITO
-=============================== -->
-
+<!-- TOAST -->
 <div id="toastSuccess" class="toast-full">
 
   <div class="toast-box">
@@ -121,28 +115,19 @@
     <h3>Pedido Enviado ✅</h3>
 
     <p>
-      Gracias por tu compra.<br>
-      Te vamos a contactar pronto.
+      Te redirigimos a WhatsApp para coordinar el pago.
     </p>
 
   </div>
 
 </div>
 
+<!-- TOAST CARRITO VACIO -->
+<div id="toastEmpty" class="toast toast-warning">
+  Tu carrito está vacío 🛒
+</div>
 
-<!-- ===============================
- FOOTER
-=============================== -->
-
-<footer class="footer">
-  <p>© 2026 - Tienda de Ropa</p>
-</footer>
-
-
-
-<!-- ===============================
- SCRIPTS
-=============================== -->
+<!-- SCRIPTS -->
 
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 
@@ -150,7 +135,6 @@
   emailjs.init("qhcQW-rYYTo3ZgjXs");
 </script>
 
-<script src="js/header.js"></script>
 <script src="js/checkout.js"></script>
 
 </body>
