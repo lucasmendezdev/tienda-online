@@ -89,4 +89,55 @@ function guardar() {
   render();
 }
 
+
+// ===============================
+// Bloquear checkout si carrito vacío
+// ===============================
+
+const btnCheckout = document.getElementById("btnCheckout");
+
+if (btnCheckout) {
+
+  btnCheckout.addEventListener("click", e => {
+
+    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    if (carrito.length === 0) {
+
+      e.preventDefault(); // Bloquea link
+
+      mostrarToast("¡EL CARRITO ESTA VACIO!");
+
+    }
+
+  });
+
+}
+
+
+// ===============================
+// Toast warning
+// ===============================
+
+function mostrarToast(mensaje) {
+
+  let toast = document.querySelector(".toast");
+
+  if (!toast) {
+
+    toast = document.createElement("div");
+    toast.className = "toast toast-warning";
+
+    document.body.appendChild(toast);
+  }
+
+  toast.textContent = mensaje;
+
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
 render();
